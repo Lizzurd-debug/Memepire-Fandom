@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+ <link rel="icon" type="favicon.ico" href="favicon.ico">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memepire</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #111113;
+      --bg-main: #1b1b1f;
+      --bg-card: #27272d;
+      --bg-hover: #32323a;
+      --border: #0a0a0c;
+      --gray-btn: #4a4a54;
+      --gray-btn-shadow: #222226;
+      --light-btn: #d4d4dc;
+      --light-btn-shadow: #787882;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* TOP BLOOKET-STYLE BAR */
+    .topbar {
+      width: 100%;
+      background-color: var(--bg-dark);
+      border-bottom: 5px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text);
+      text-shadow: 0 4px 0 var(--border);
+      cursor: pointer;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 3D BLOOKET BUTTONS */
+    .btn {
+      background-color: var(--gray-btn);
+      color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--gray-btn-shadow);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+    }
+
+    .btn:hover { background-color: #5a5a66; }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--gray-btn-shadow);
+    }
+
+    .btn.active {
+      background-color: var(--light-btn);
+      color: #111113;
+      box-shadow: 0 5px 0 var(--light-btn-shadow);
+    }
+
+    .btn.active:active {
+      box-shadow: 0 1px 0 var(--light-btn-shadow);
+    }
+
+    /* PAGE CONTAINER */
+    .container {
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero-card {
+      background-color: var(--bg-card);
+      border: 4px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 0 var(--border);
+      margin-bottom: 24px;
+    }
+
+    h1 { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+    h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: var(--light-btn); }
+    p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-bottom: 14px; }
+
+    /* ALL MEMES PLACEHOLDER GRID */
+    .meme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .meme-card {
+      background-color: var(--bg-card);
+      border: 4px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 6px 0 var(--border);
+    }
+
+    .placeholder-box {
+      width: 100%;
+      height: 140px;
+      background-color: var(--bg-dark);
+      border: 3px dashed #4a4a54;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* LORE TIMELINE CARDS */
+    .lore-step {
+      background-color: var(--bg-dark);
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* CREATOR BADGE */
+    .creator-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      background-color: var(--bg-dark);
+      border: 4px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      box-shadow: 0 5px 0 var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="logo" onclick="openPage('home')">MEMEPIRE</div>
+    <nav class="nav-buttons">
+      <button class="btn active" id="nav-home" onclick="openPage('home')">Home</button>
+      <button class="btn" id="nav-memes" onclick="openPage('memes')">All Memes</button>
+      <button class="btn" id="nav-lore" onclick="openPage('lore')">Memepire Lore</button>
+      <button class="btn" id="nav-creator" onclick="openPage('creator')">Creator</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero-card">
+        <h1>Welcome to Memepire</h1>
+        <p>Explore. Use the buttons in the top bar to browse all memes, read how Memepire was built, or check out the creator.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn active" onclick="openPage('memes')">Browse All Memes</button>
+          <button class="btn" onclick="openPage('lore')">Read the Lore</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ALL MEMES (PLACEHOLDERS) -->
+    <section id="page-memes" class="page">
+      <div class="hero-card">
+        <h1>All Memes</h1>
+        <p>Meme packs and cards will appear here. Currently showing placeholder slots.</p>
+        <div class="meme-grid">
+          <div class="meme-card">
+            <div class="placeholder-box">💥</div>
+            <h2>Vine Boom</h2>
+            <p>Rarity: Common</p>
+          </div>
+          <div class="meme-card">
+            <div class="placeholder-box">🛷</div>
+            <h2>Sleigh all day</h2>
+            <p>Rarity: Rare</p>
+          </div>
+          <div class="meme-card">
+            <div class="placeholder-box">🤫</div>
+            <h2>mewing</h2>
+            <p>Rarity: Epic</p>
+          </div>
+          <div class="meme-card">
+            <div class="placeholder-box">[ MEME #4 ]</div>
+            <h2>Placeholder Meme 4</h2>
+            <p>Rarity: Legendary</p>
+          </div>
+
+          <div class="meme-card">
+          <div class="placeholder-box">👶</div>
+            <h2>Charlie bit my Finger</h2>
+            <p>Rarity: Insane</p>
+          </div>
+          
+          <div class="meme-card">
+            <div class="placeholder-box">🟠</div>
+            <h2>Wanted: Orange</h2>
+            <p>Rarity: Cursed</p>
+          </div>
+
+          <div class="meme-card">
+            <div class="placeholder-box"> <img src="https://i.yourimageshare.com/IvKGsW6ZEp.png" alt="Fries In the Bag Monster" style="width: 40%; height: 65%;" /></div>
+            <h2>Fries In the Bag Monster</h2>
+            <p>Rarity: Not even in memepire.</p>
+            <p style="font-size:12px; color:var(--muted);">This meme is a joke and not part of the actual Memepire collection.</p>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MEMEPIRE LORE -->
+    <section id="page-lore" class="page">
+      <div class="hero-card">
+        <h1>Memepire Lore: How It Was Built</h1>
+        <p>The official history of how Memepire went from an idea to a full web empire.</p>
+
+        <div class="lore-step">
+          <h2>1. Lovable</h2>
+          <p>Memepire started in lovable and started to grow day after day i think.</p>
+        </div>
+
+        <div class="lore-step">
+          <h2>2. Making Memepire with lovable.</h2>
+          <p>With a lot of texting he was able to make memepire quick for like... Probably a few months of chatting to the lovable ai.</p>
+        </div>
+
+        <div class="lore-step">
+          <h2>3. Expanding the Empire</h2>
+          <p>As soon as Icy made the annoucement on picklet.net, people started to pour into his game like water pouring into glass! :| But it was all worth it Because he has an awesome friend (aka me orange lol im an awesome friend) and a healthy communityyy!!! yay!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CREATOR -->
+    <section id="page-creator" class="page">
+      <div class="hero-card">
+        <h1>Creator of Memepire</h1>
+        <div class="creator-box" style="margin-top:16px;">
+          <div class="avatar">🍁</div>
+          <div>
+            <h2>icysyrup2013</h2>
+            <p>Builder of Memepire.</p>
+            <p>Created Memepire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function openPage(pageName) {
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+
+      var buttons = document.querySelectorAll('.nav-buttons .btn');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].classList.remove('active');
+      }
+
+      document.getElementById('page-' + pageName).classList.add('active');
+      var activeBtn = document.getElementById('nav-' + pageName);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
